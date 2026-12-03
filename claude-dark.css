@@ -202,8 +202,8 @@ sup.md-footnote,
     --text-color: var(--sidebar-font-color);
     --focus-ring-color: #D97757;
     --outline-hover-text-color: var(--font-color);
-    --swatch-clay: #d97757;
-    --theme-selection-background: color-mix(in srgb, var(--swatch-clay) 50%, transparent);
+    --select-text-bg-color: #854d39;
+    --select-text-font-color: var(--font-color);
     --item-hover-bg-color: var(--hover-color);
     --side-bar-bg-color: var(--bg-color);
 }
@@ -237,49 +237,6 @@ body {
         max-width: none;
         padding-inline: clamp(1rem, 3vw, 2.5rem);
     }
-}
-
-/*---------- 1. Selection -----------*/
-
-::selection {
-    background: var(--theme-selection-background);
-    color: var(--font-color);
-}
-
-/* 暗色主题：粗体选中 */
-#write strong::selection,
-#write strong *::selection {
-    color: var(--dark-strong-color);
-}
-
-#write code::selection,
-#write code *::selection,
-#write tt::selection,
-#write tt *::selection {
-    color: var(--code-font-color);
-}
-
-/* dark：代码块内选中 */
-.md-fences .CodeMirror-selected,
-.CodeMirror-selected,
-.md-fences .CodeMirror-selectedtext,
-.md-fences .CodeMirror-focused .CodeMirror-selected {
-    background-color: #1e3a5f !important;
-}
-
-/* dark：源码模式下的选中 */
-.typora-sourceview-on .CodeMirror-selected,
-.typora-sourceview-on .CodeMirror-focused .CodeMirror-selected {
-    background-color: var(--theme-selection-background) !important;
-}
-
-.typora-sourceview-on .CodeMirror-selectedtext,
-.typora-sourceview-on .CodeMirror-line::selection,
-.typora-sourceview-on .CodeMirror-line>span::selection,
-.typora-sourceview-on .CodeMirror-line>span>span::selection {
-    background: transparent !important;
-    color: inherit !important;
-    text-shadow: none !important;
 }
 
 /* ---------- 2. scrollbar ---------- */
@@ -1530,7 +1487,6 @@ mjx-container {
 
 .md-math-block,
 .md-inline-math {
-    --select-text-bg-color: var(--theme-selection-background);
     --select-text-font-color: var(--bg-color-light);
 }
 
@@ -1551,7 +1507,7 @@ mjx-container {
 .md-math-block .MathJax ::selection,
 .md-math-block mjx-container ::selection,
 .md-inline-math mjx-container ::selection {
-    background: var(--theme-selection-background);
+    background: var(--select-text-bg-color);
     color: var(--bg-color-light);
 }
 
@@ -2685,6 +2641,8 @@ mjx-container {
 /* 大纲单个条目样式 */
 
 .outline-content li .outline-item {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
     position: relative;
     z-index: 50;
     margin: 0 0 3px 7px;
@@ -2697,31 +2655,25 @@ mjx-container {
 
 /* 展开/折叠的小三角图标 */
 .outline-item>.outline-expander {
-    display: block;
-    float: left;
-    width: auto;
-    height: 0;
+    grid-row: 1;
+    height: auto;
+    align-self: start;
+    padding: 6px 0;
     background: transparent;
-    padding-left: 0;
 }
 
 .outline-item>.outline-expander:before {
-    margin-top: 8.5px;
-    margin-left: -2px;
     background: transparent;
-    padding: 0 4px 0 2px;
     font-size: 10px;
     color: var(--LOGO-color);
 }
 
 /* 标题文字标签 */
 .outline-content li .outline-label {
-    display: inline-block;
-    box-sizing: border-box;
-    max-width: calc(100% - 16px);
-    vertical-align: top;
+    grid-column: 2;
+    grid-row: 1;
     border-radius: 4px;
-    padding: 7px 7px 7px 12px;
+    padding: 7px 7px 7px 0;
     font-size: 14px !important;
     line-height: 1.2;
     transition: color 0.12s ease-out;
@@ -2730,20 +2682,6 @@ mjx-container {
     word-break: normal;
     white-space: normal;
     text-decoration: none;
-}
-
-/* 针对无子节点的独立条目，取消左内边距 */
-.outline-item-single .outline-label,
-.outline-item-single.outline-item-open .outline-label,
-.no-collapse-outline .outline-content li .outline-label {
-    padding-left: 0 !important;
-}
-
-/* 节点处于展开状态时，去除了原本会导致文字向右位移和挤压的缩进微调 */
-
-/* 非折叠模式下，展开节点的标题文字缩进归零 */
-.no-collapse-outline .outline-item-open>.outline-item>.outline-label {
-    padding-left: 0 !important;
 }
 
 /* --- 树状结构连线绘制 --- */
@@ -3075,9 +3013,10 @@ mjx-container {
         orphans: 2;
     }
 
-    figure,
+    figure:not(:has(table)),
     pre,
-    blockquote {
+    blockquote,
+    tr {
         break-inside: avoid;
         page-break-inside: avoid;
     }

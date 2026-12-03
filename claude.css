@@ -227,26 +227,12 @@ body {
     caret-color: var(--LOGO-color);
 }
 
-/* ---------- Typora ---------- */
-
-/* 隐藏符号标记 */
-#write .md-pair-s.md-expand>.md-meta.md-before,
-#write .md-pair-s.md-expand>.md-meta.md-after {
-    display: inline-block !important;
-    width: 0 !important;
-    height: 0 !important;
-    overflow: hidden !important;
-    vertical-align: baseline !important;
-    font-size: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    opacity: 0 !important;
+@media screen {
+    content > #write {
+        max-width: none;
+        padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
 }
-
-#write .md-pair-s.md-expand {
-    padding: 0 !important;
-}
-
 
 /*---------- 1. Selection -----------*/
 
@@ -947,6 +933,10 @@ span[md-inline="underline"] u {
 /* 去除行号显示右侧的边框 */
 .CodeMirror-gutters {
     border: none !important;
+}
+
+.md-fences .CodeMirror-linenumber {
+    box-sizing: content-box;
 }
 
 /* 主容器 */

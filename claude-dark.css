@@ -234,8 +234,20 @@ body {
 
 @media screen {
     content > #write {
-        max-width: none;
-        padding-inline: clamp(1rem, 3vw, 2.5rem);
+        max-width: 860px;
+        padding-inline: 30px;
+    }
+}
+
+@media screen and (min-width: 1400px) {
+    content > #write {
+        max-width: 1024px;
+    }
+}
+
+@media screen and (min-width: 1800px) {
+    content > #write {
+        max-width: 1200px;
     }
 }
 
